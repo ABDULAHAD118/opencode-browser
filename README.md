@@ -137,3 +137,13 @@ test/         harness.js
 ```
 
 Logs: `~/.config/opencode/browser/bridge.log`.
+
+## Checking an install
+
+```sh
+node ~/.config/opencode/browser/doctor.js
+```
+
+It verifies the extension files, the derived extension id, the native host
+manifest and that the host answers, the bridge state and its permissions, a live
+health check, and the MCP entry in `opencode.jsonc` — then prints what to fix.

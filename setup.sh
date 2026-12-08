@@ -38,11 +38,11 @@ PY
 printf '%s\n' "$EXT_ID" > "$EXT/.extension-id"
 
 say "Installing the bridge into $BROWSER"
-cp "$HERE/bridge/server.js" "$HERE/bridge/native-host.js" "$HERE/bridge/package.json" "$BROWSER/"
+cp "$HERE/bridge/server.js" "$HERE/bridge/native-host.js" "$HERE/bridge/doctor.js" "$HERE/bridge/package.json" "$BROWSER/"
 if [ ! -d "$BROWSER/node_modules/ws" ] || [ "$HERE/bridge/package.json" -nt "$BROWSER/node_modules" ]; then
   ( cd "$BROWSER" && npm install --omit=dev --silent >/dev/null 2>&1 ) || die "npm install failed in $BROWSER"
 fi
-chmod 755 "$BROWSER/server.js" "$BROWSER/native-host.js"
+chmod 755 "$BROWSER/server.js" "$BROWSER/native-host.js" "$BROWSER/doctor.js"
 
 say "Registering the native messaging host"
 NODE_BIN="$(command -v node)"
@@ -109,6 +109,11 @@ $(printf '\033[1;32m✓\033[0m') Installed.
   bridge       : $BROWSER/server.js
   native host  : $HOST_DIR/$HOST_NAME.json
 
+EOF
+
+node "$BROWSER/doctor.js" || true
+
+cat <<EOF
 Next:
   1. Restart Chrome. If the extension is not listed, open chrome://extensions,
      enable Developer mode, and load unpacked from $EXT.
@@ -116,4 +121,6 @@ Next:
   3. Restart OpenCode so the "browser" MCP server is picked up.
   4. Press Cmd+Shift+E for the side panel. First time: click Password, copy it,
      then choose "Use password" in the panel.
+
+Re-run the checks any time with: node "$BROWSER/doctor.js"
 EOF
