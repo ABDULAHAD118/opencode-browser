@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenCode Browser</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 13px/1.5 system-ui, -apple-system, sans-serif; margin: 0; width: 280px; }
+      header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+      .dot.on { background: #16a34a; }
+      main { padding: 12px 14px; display: grid; gap: 10px; }
+      p { margin: 0; opacity: .75; }
+      button { font: inherit; padding: 7px 10px; border-radius: 6px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: transparent; cursor: pointer; }
+      button.primary { background: #111827; color: #fff; border-color: #111827; }
+      code { font-size: 12px; }
+      #error { color: #b91c1c; font-size: 12px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <header><span id="dot" class="dot"></span><strong id="state">Checking…</strong></header>
+    <main>
+      <p>Extension <code id="version">?</code> · debugger tabs <code id="tabs">0</code></p>
+      <div style="display: flex; gap: 8px">
+        <button id="connect" class="primary">Connect</button>
+        <button id="panel">Open panel</button>
+      </div>
+      <p id="error"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

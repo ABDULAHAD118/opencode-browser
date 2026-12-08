@@ -1,0 +1,15 @@
+{
+  "name": "opencode-browser-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "MCP server + local relay that lets OpenCode drive the OpenCode Browser extension.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node ../test/harness.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

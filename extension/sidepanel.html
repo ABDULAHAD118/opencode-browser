@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenCode</title>
+    <style>
+      :root { color-scheme: light dark; }
+      html, body { margin: 0; height: 100%; }
+      body { display: flex; flex-direction: column; font: 12px/1.4 system-ui, -apple-system, sans-serif; }
+      header { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; }
+      .dot.on { background: #16a34a; }
+      #label { flex: 1; opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      button { font: inherit; padding: 3px 8px; border-radius: 5px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: transparent; cursor: pointer; }
+      iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+      #setup { padding: 14px; display: grid; gap: 10px; }
+      #setup[hidden] { display: none; }
+      code { font-size: 11px; word-break: break-all; background: color-mix(in srgb, currentColor 8%, transparent); padding: 2px 4px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span id="dot" class="dot"></span>
+      <span id="label">OpenCode</span>
+      <button id="copyPassword" title="Copy the server password">Password</button>
+      <button id="reload" title="Reload the panel">Reload</button>
+    </header>
+    <div id="setup" hidden>
+      <p><strong>Connect this panel to your OpenCode server</strong></p>
+      <p>Server: <code id="url">not running</code></p>
+      <p>Password: <code id="passwordValue">unavailable</code> <button id="copy">Copy</button></p>
+      <p>Paste the password into the panel's login form once — it is stored by the OpenCode client.</p>
+      <p><button id="open">Open the server page</button></p>
+    </div>
+    <iframe id="frame" title="OpenCode"></iframe>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

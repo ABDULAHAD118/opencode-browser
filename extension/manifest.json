@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "OpenCode Browser",
+  "version": "0.1.0",
+  "description": "Lets OpenCode drive your real Chrome: read pages, click, type, group tabs, and show what it is doing.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "debugger",
+    "nativeMessaging",
+    "sidePanel",
+    "storage",
+    "alarms",
+    "activeTab"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OpenCode Browser"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "commands": {
+    "toggle-side-panel": {
+      "description": "Toggle the OpenCode side panel",
+      "suggested_key": { "default": "Ctrl+Shift+E", "mac": "Command+Shift+E" }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["cursor.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["a11y.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
